@@ -72,6 +72,18 @@ Read memory from device \fIFILE\fP (default: \fI/dev/mem\fP)
 Be less verbose. Unknown, inactive and \s-1OEM\s0-specific entries are not
 displayed. Meta-data and handle references are hidden.
 .TP
+.BR "-j" ", " "--json"
+Produce machine-readable JSON output. This option cannot be combined with
+.BR --string ,
+.BR --oem-string ,
+.BR --dump ,
+.BR --dump-bin ,
+.BR --list-strings ,
+.BR --list-types ,
+.BR --help ,
+or
+.BR --version .
+.TP
 .BR "  " "  " "--no-quirks"
 Decode everything exactly as it is in the table, without trying to fix up
 common mistakes or hide irrelevant fields.

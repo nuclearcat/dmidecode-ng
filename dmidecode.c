@@ -6252,6 +6252,9 @@ int main(int argc, char * const argv[])
 		goto exit_free;
 	}
 
+	if (opt.flags & FLAG_JSON)
+		pr_set_json_mode(1);
+
 	if (!(opt.flags & FLAG_QUIET))
 		pr_comment("dmidecode %s", VERSION);
 
@@ -6409,6 +6412,8 @@ done:
 
 	free(buf);
 exit_free:
+	if (opt.flags & FLAG_JSON)
+		pr_output_finish();
 	free(opt.type);
 
 	return ret;

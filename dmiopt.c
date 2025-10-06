@@ -266,11 +266,12 @@ int parse_command_line(int argc, char * const argv[])
 {
 	int option;
 	unsigned int i;
-	const char *optstring = "d:hqs:t:uH:V";
+	const char *optstring = "d:hqjs:t:uH:V";
 	struct option longopts[] = {
 		{ "dev-mem", required_argument, NULL, 'd' },
 		{ "help", no_argument, NULL, 'h' },
 		{ "quiet", no_argument, NULL, 'q' },
+		{ "json", no_argument, NULL, 'j' },
 		{ "no-quirks", no_argument, NULL, 'Q' },
 		{ "string", required_argument, NULL, 's' },
 		{ "type", required_argument, NULL, 't' },
@@ -303,9 +304,12 @@ int parse_command_line(int argc, char * const argv[])
 			case 'h':
 				opt.flags |= FLAG_HELP;
 				break;
-			case 'q':
-				opt.flags |= FLAG_QUIET;
-				break;
+		case 'q':
+			opt.flags |= FLAG_QUIET;
+			break;
+		case 'j':
+			opt.flags |= FLAG_JSON;
+			break;
 			case 'Q':
 				opt.flags |= FLAG_NO_QUIRKS;
 				break;
@@ -345,9 +349,9 @@ int parse_command_line(int argc, char * const argv[])
 					fprintf(stdout, "%s\n", opt_type_keyword[i].keyword);
 				opt.flags |= FLAG_LIST;
 				return 0;
-			case 'V':
-				opt.flags |= FLAG_VERSION;
-				break;
+		case 'V':
+			opt.flags |= FLAG_VERSION;
+			break;
 			case '?':
 				switch (optopt)
 				{
@@ -377,6 +381,40 @@ int parse_command_line(int argc, char * const argv[])
 		return -1;
 	}
 
+	if (opt.flags & FLAG_JSON)
+	{
+		if (opt.string != NULL)
+		{
+			fprintf(stderr, "Options --json and --string/--oem-string are mutually exclusive\n");
+			return -1;
+		}
+		if (opt.flags & FLAG_DUMP)
+		{
+			fprintf(stderr, "Options --json and --dump are mutually exclusive\n");
+			return -1;
+		}
+		if (opt.flags & FLAG_DUMP_BIN)
+		{
+			fprintf(stderr, "Options --json and --dump-bin are mutually exclusive\n");
+			return -1;
+		}
+		if (opt.flags & FLAG_LIST)
+		{
+			fprintf(stderr, "Options --json and --list-* are mutually exclusive\n");
+			return -1;
+		}
+		if (opt.flags & FLAG_HELP)
+		{
+			fprintf(stderr, "Options --json and --help are mutually exclusive\n");
+			return -1;
+		}
+		if (opt.flags & FLAG_VERSION)
+		{
+			fprintf(stderr, "Options --json and --version are mutually exclusive\n");
+			return -1;
+		}
+	}
+
 	return 0;
 }
 
@@ -388,6 +426,7 @@ void print_help(void)
 		" -d, --dev-mem FILE     Read memory from device FILE (default: " DEFAULT_MEM_DEV ")\n"
 		" -h, --help             Display this help text and exit\n"
 		" -q, --quiet            Less verbose output\n"
+		" -j, --json            Produce JSON-formatted output\n"
 		"     --no-quirks        Decode everything without quirks\n"
 		" -s, --string KEYWORD   Only display the value of the given DMI string\n"
 		"     --list-strings     List available string keywords and exit\n"
