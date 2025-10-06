@@ -1,3 +1,11 @@
+dmidecode-ng fork announcement (2024)
+  - dmidecode-ng is a respectful fork of dmidecode focusing on features such
+    as JSON output that diverge from upstream goals.
+  - The fork is hosted at https://github.com/nuclearcat/dmidecode-ng. Please
+    report issues there rather than on the upstream Savannah trackers.
+  - The upstream project remains the source of truth for traditional releases,
+    and we thank its maintainers for decades of stewardship.
+
 Version 3.6 (Wed Apr 24 2024)
   - [PORTABILITY] Use -DALIGNMENT_WORKAROUND on arm.
   - [PORTABILITY] Read SMBIOS entry point via kenv on DragonFly BSD.

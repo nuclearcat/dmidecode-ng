@@ -1,3 +1,18 @@
+** ABOUT THIS FORK **
+
+dmidecode-ng is a feature-focused fork of the legendary dmidecode project
+maintained for decades by Jean Delvare and many contributors. This fork exists
+with great respect for their work and history; it simply explores features such
+as structured JSON output that are unlikely to be accepted upstream. Please do
+not report bugs from this fork to the original Savannah project or its
+maintainers. Instead, use the canonical dmidecode-ng repository on GitHub:
+  https://github.com/nuclearcat/dmidecode-ng
+
+Issue reports, discussions, and pull requests for dmidecode-ng should happen
+there. When in doubt about a problem, check whether it reproduces with the
+official upstream release before contacting the upstream maintainers.
+
+
 ** INTRODUCTION **
 
 Dmidecode reports information about your system's hardware as described in
@@ -21,11 +36,13 @@ to.
 
 ** INSTALLATION **
 
-The home web page for dmidecode is hosted on Savannah:
+The upstream home page for dmidecode is hosted on Savannah:
   http://www.nongnu.org/dmidecode/
-You will find the latest version (including CVS) there, as well as fresh news
-and other interesting material, such as a list of related projects and
-articles.
+dmidecode-ng builds upon that code base and lives at:
+  https://github.com/nuclearcat/dmidecode-ng
+Releases of this fork, issue tracking, and development discussion take place on
+GitHub. Please avoid filing dmidecode-ng bugs on the Savannah trackers; use the
+GitHub repository instead.
 
 This program was first written for Linux, and has since been reported to work
 on FreeBSD, NetBSD, OpenBSD, BeOS and Solaris as well.
@@ -58,13 +75,13 @@ interface details and tool specific information.
 
 For an history of the changes made to dmidecode, see the NEWS file.
 
-If you need help, your best chances are to visit the web page (see the
-INSTALLATION section above) or to get in touch with the developers directly.
-Have a look at the AUTHORS file and contact one of the maintainers.
+If you need help, start by opening an issue or discussion at the GitHub
+repository listed earlier. The upstream mailing lists remain valuable
+resources, but they should not be your first stop for dmidecode-ng bugs.
 
-If you want to help with the development of dmidecode, please consider
-joining the dmidecode-devel discussion list:
-  http://lists.nongnu.org/mailman/listinfo/dmidecode-devel
+If you want to help with the development of dmidecode-ng, please use GitHub
+pull requests on the fork. Contributions against the upstream project should be
+coordinated with the original maintainers instead.
 
 
 ** COMMON PROBLEMS **
